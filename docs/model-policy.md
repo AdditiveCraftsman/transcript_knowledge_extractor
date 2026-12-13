@@ -39,6 +39,32 @@ Adopt a model only when it improves the project on measured criteria such as:
 - license fit;
 - operational complexity.
 
+## Current VoiceStudio candidate set — verified 2026-12-13
+
+VoiceStudio currently exposes a much broader engine set than the original POC assumed. Relevant cloning-capable candidates include:
+
+- OmniVoice GGUF — 600+ languages; cloning; CUDA/MPS/CPU; useful low-memory baseline.
+- OmniVoice subprocess — 600+ languages; cloning; CUDA/MPS/CPU.
+- IndexTTS 2.5 — cloning; ZH/EN/JA/ES/AR; CUDA/CPU; separate model-license constraints.
+- PocketTTS — cloning; EN/FR/DE/PT/IT/ES; CPU-only; gated model access.
+- MOSS-TTS-v1.5 — cloning; 31 languages; CUDA/CPU.
+- dots.tts — cloning; 24 languages; CUDA/CPU, platform caveats.
+- Confucius4-TTS — cloning; 14 languages; CUDA/CPU.
+- CosyVoice 3 — cloning-capable; CUDA/CPU.
+- GPT-SoVITS — cloning-capable through its external server path.
+
+The POC should not hard-code OmniVoice GGUF as the permanent winner. It remains the first low-resource baseline, but the benchmark harness must allow candidate substitution.
+
+## Initial comparison set
+
+For the target old Windows laptop, start with:
+
+1. OmniVoice GGUF — lowest-friction local baseline.
+2. PocketTTS — CPU-only multilingual fallback for EN/ES.
+3. One newer cloning model that is actually practical on the available hardware or a remote/stronger worker.
+
+Do not install every engine. Add a candidate only when it can answer a specific failed benchmark or quality question.
+
 ## Benchmark tiers
 
 ### Tier 0 — smoke test
